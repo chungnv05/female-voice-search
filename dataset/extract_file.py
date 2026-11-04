@@ -7,9 +7,9 @@ import matplotlib.pyplot as plt
 
 # File paths
 ZIP_FILE = "download/vox1_dev_wav.zip"
-METADATA_FILE = "dataset/metadata/vox1_meta.csv"
-OUTPUT_DIR = "dataset/female"
-OUTPUT_METADATA = "dataset/metadata/female_audio.csv"
+METADATA_FILE = "metadata/vox1_meta.csv"
+OUTPUT_DIR = "female"
+OUTPUT_METADATA = "metadata/female_audio.csv"
 
 # Speaker config
 MIN_FILES_PER_SPEAKER = 4
