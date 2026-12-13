@@ -1,1 +1,8 @@
-download
+dataset/
+
+.vscode/
+.idea/
+
+.venv/
+venv/
+env/
