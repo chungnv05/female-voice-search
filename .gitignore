@@ -11,3 +11,4 @@ venv/
 env/
 *.db
 __pycache__/
+*.npz
