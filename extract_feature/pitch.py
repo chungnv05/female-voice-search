@@ -61,6 +61,6 @@ def extract_pitch(file_path, sr=16000,
 
 if __name__ == "__main__":
     project_dir = Path(__file__).resolve().parent.parent
-    file_path = project_dir / "dataset" / "female" / "id10007" / "id10007_001.wav"
+    file_path = project_dir / "dataset" / "female" / "train" / "id10007" / "id10007_001.wav"
 
     features = extract_pitch(str(file_path))
