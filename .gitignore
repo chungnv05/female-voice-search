@@ -9,3 +9,4 @@ dataset/
 .venv/
 venv/
 env/
+*.db
