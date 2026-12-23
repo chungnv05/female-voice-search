@@ -28,12 +28,18 @@ class AudioPlayer:
         return self._converted[file_path]
 
     def play(self, file_path):
+        """
+        Phát file, thay cho file đang phát nếu có. Trả về thời lượng (giây),
+        hoặc None nếu mở bằng trình phát của hệ thống nên không theo dõi được.
+        """
         file_path = str(file_path)
         if winsound is None:
             webbrowser.open(Path(file_path).as_uri())  # dùng trình phát của hệ thống
-            return
-        winsound.PlaySound(self._get_playable(file_path),
-                           winsound.SND_FILENAME | winsound.SND_ASYNC)
+            return None
+        playable = self._get_playable(file_path)
+        winsound.PlaySound(
+            playable, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        return sf.info(playable).duration
 
     def stop(self):
         if winsound is not None:

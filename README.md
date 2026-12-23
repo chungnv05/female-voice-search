@@ -51,7 +51,7 @@ Lệnh này tạo hai file trong thư mục `database/`:
 python interface/app.py
 ```
 
-Bấm **Chọn file và tìm kiếm** để chọn file truy vấn. Bấm đúp vào một dòng kết quả để nghe file đó.
+Bấm **Chọn file và tìm kiếm** để chọn file truy vấn. Để nghe một file kết quả, bấm **▶ Nghe** ở đầu dòng (hoặc bấm đúp vào dòng); bấm **■ Dừng** để dừng. File truy vấn cũng có nút nghe riêng để so sánh hai giọng.
 
 ### Dòng lệnh
 
