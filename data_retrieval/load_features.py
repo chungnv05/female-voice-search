@@ -15,7 +15,7 @@ def load_feature_database(conn):
     Lấy vector đã chuẩn hóa và thông tin của các file có đủ 4 nhóm đặc trưng.
 
     Trả về dict gồm các mảng cùng thứ tự:
-        file_ids: (N,)      speakers: (N,)      vectors: (N, 60)
+        file_ids: (N,)      speakers: (N,)      vectors: (N, 117)
     """
     rows = conn.execute(
         """

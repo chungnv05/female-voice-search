@@ -41,7 +41,7 @@ Lệnh này tạo hai file trong thư mục `database/`:
 
 Ở lần tìm kiếm đầu tiên, hệ thống huấn luyện mô hình LDA và lưu vào `database/lda_model.npz`. Khi dữ liệu trong CSDL thay đổi, mô hình được huấn luyện lại tự động.
 
-`extract_all.py` không in tiến độ, và mỗi lần chạy sẽ trích rút lại toàn bộ tập train. File không trích rút được đặc trưng (ví dụ không có giọng nói) sẽ bị bỏ qua.
+`extract_all.py` không in tiến độ, và mỗi lần chạy sẽ trích rút lại toàn bộ tập train. File không trích rút được đặc trưng (ví dụ không có giọng nói) sẽ bị bỏ qua. Cần chạy lại lệnh này mỗi khi cách tính đặc trưng trong `extract_feature/` thay đổi.
 
 ## Sử dụng
 
@@ -74,11 +74,11 @@ File có âm lượng nhỏ, nhiều khoảng lặng hoặc bị clipping vẫn 
 ## Cách hoạt động
 
 1. **Kiểm tra** file truy vấn và **tiền xử lý** về WAV, mono, 16 000 Hz, PCM 16-bit.
-2. **Trích rút** 4 nhóm đặc trưng, tổng cộng 60 chiều, rồi chuẩn hóa Z-score theo tập train:
+2. **Trích rút** 4 nhóm đặc trưng, tổng cộng 117 chiều, rồi chuẩn hóa Z-score theo tập train:
 
    | Nhóm đặc trưng | Số chiều |
    |---|---|
-   | MFCC, delta, delta-delta | 39 |
+   | MFCC: 24 hệ số × (trung bình, độ lệch chuẩn, độ lệch chuẩn của delta và delta-delta) | 96 |
    | F0/Pitch | 7 |
    | Spectral Centroid | 7 |
    | Spectral Rolloff | 7 |
@@ -119,11 +119,11 @@ Mỗi file trong tập test là một truy vấn. Một kết quả là đúng k
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---|---|
-| P@1 | 0,315 | Tỉ lệ truy vấn có kết quả đứng đầu là đúng |
-| P@5 | 0,208 | Tỉ lệ file đúng trong 5 kết quả |
-| R@5 | 0,261 | Tỉ lệ file đúng trong CSDL được tìm thấy |
-| Hit@5 | 0,487 | Tỉ lệ truy vấn có ít nhất 1 kết quả đúng |
-| mAP@5 | 0,217 | Độ chính xác trung bình theo thứ hạng |
-| nDCG@5 | 0,270 | Mức độ gần với thứ tự lý tưởng |
+| P@1 | 0,691 | Tỉ lệ truy vấn có kết quả đứng đầu là đúng |
+| P@5 | 0,440 | Tỉ lệ file đúng trong 5 kết quả |
+| R@5 | 0,552 | Tỉ lệ file đúng trong CSDL được tìm thấy |
+| Hit@5 | 0,778 | Tỉ lệ truy vấn có ít nhất 1 kết quả đúng |
+| mAP@5 | 0,523 | Độ chính xác trung bình theo thứ hạng |
+| nDCG@5 | 0,582 | Mức độ gần với thứ tự lý tưởng |
 
 Mỗi người nói chỉ có khoảng 4 file trong CSDL, nên P@5 tối đa là khoảng 0,8.

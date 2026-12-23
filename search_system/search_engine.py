@@ -14,7 +14,7 @@ from similarity.lda_model import load_or_train_lda, project
 def prepare_query(file_path):
     """
     Kiểm tra, tiền xử lý và trích rút đặc trưng của file truy vấn.
-    Trả về (kết quả kiểm tra, vector 60 chiều); vector là None nếu file bị từ chối.
+    Trả về (kết quả kiểm tra, vector 117 chiều); vector là None nếu file bị từ chối.
     """
     validation = validate_audio(file_path)
     if not validation["valid"]:
@@ -55,7 +55,7 @@ class SearchEngine:
         self.projected = project(data["vectors"], self.W)
 
     def search_vector(self, vector, top_k=5, query_file_id=None, include_self=False):
-        """Xếp hạng các file trong CSDL theo vector truy vấn 60 chiều."""
+        """Xếp hạng các file trong CSDL theo vector truy vấn 117 chiều."""
         scored = compute_similarity(
             project(vector, self.W), self.projected, self.file_ids, self.speakers,
             query_file_id=query_file_id)

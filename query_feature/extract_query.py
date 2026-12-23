@@ -37,5 +37,5 @@ def extract_query_features(processed_path, norm_params=None):
 
 
 def concat_features(features):
-    """Nối 4 vector đặc trưng thành một vector 60 chiều theo thứ tự cố định."""
+    """Nối 4 vector đặc trưng thành một vector 117 chiều theo thứ tự cố định."""
     return np.concatenate([features[feature_type] for feature_type in EXTRACTORS])

@@ -8,7 +8,7 @@ def pre_emphasis(signal, coeff=0.97):
     return np.append(signal[0], signal[1:] - coeff * signal[:-1])
 
 
-def extract(file_path, sr=16000, n_mfcc=13,
+def extract(file_path, sr=16000, n_mfcc=24,
             frame_length_ms=25, hop_length_ms=10,
             window='hamming',
             global_mean=None, global_std=None):
@@ -26,7 +26,7 @@ def extract(file_path, sr=16000, n_mfcc=13,
         n_fft = int(sr * frame_length_ms / 1000)
         hop_length = int(sr * hop_length_ms / 1000)
 
-        # Trích xuất 13 MFCC
+        # Trích xuất các hệ số MFCC
         mfcc = librosa.feature.mfcc(
             y=y,
             sr=sr,
@@ -41,11 +41,15 @@ def extract(file_path, sr=16000, n_mfcc=13,
         delta = librosa.feature.delta(mfcc, order=1)
         delta2 = librosa.feature.delta(mfcc, order=2)
 
-        # Ghép thành 39 đặc trưng
-        mfcc_39 = np.vstack([mfcc, delta, delta2])
-
-        # Tính Mean theo thời gian -> Vector 39 chiều
-        feature_vector = np.mean(mfcc_39, axis=1)
+        # Thống kê theo thời gian -> Vector 4 * n_mfcc = 96 chiều
+        # Không dùng Mean của Delta và Delta-Delta: các đoạn tăng và giảm triệt tiêu
+        # nhau nên giá trị luôn gần 0, chỉ đóng góp nhiễu sau chuẩn hóa Z-score
+        feature_vector = np.concatenate([
+            np.mean(mfcc, axis=1),
+            np.std(mfcc, axis=1),
+            np.std(delta, axis=1),
+            np.std(delta2, axis=1)
+        ])
 
         # Z-score Normalization
         if global_mean is not None and global_std is not None:
@@ -69,7 +73,7 @@ if __name__ == "__main__":
 
     if features is not None:
         print("Số chiều:", len(features))
-        print("Vector MFCC 39 chiều:")
+        print("Vector MFCC:")
         print(features)
 
         np.savetxt(

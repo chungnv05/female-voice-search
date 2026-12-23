@@ -3,7 +3,7 @@ Trích rút đặc trưng cho toàn bộ file âm thanh trong dataset/female/tra
 và lưu vào CSDL SQLite (bảng audio_files và features).
 
 Quy trình:
-    1. Với mỗi file .wav, trích rút 4 nhóm đặc trưng: MFCC (39), Pitch (7),
+    1. Với mỗi file .wav, trích rút 4 nhóm đặc trưng: MFCC (96), Pitch (7),
        Spectral Centroid (7), Spectral Rolloff (7).
     2. Lưu thông tin file vào bảng audio_files và vector gốc vào bảng features.
     3. Chuẩn hóa Z-score riêng cho từng nhóm đặc trưng trên toàn bộ tập train,
@@ -38,7 +38,7 @@ NORM_PARAMS_PATH = DB_PATH.with_name("norm_params.npz")
 
 # Loại đặc trưng -> (hàm trích rút, số chiều)
 EXTRACTORS = {
-    "mfcc": (extract_mfcc, 39),
+    "mfcc": (extract_mfcc, 96),
     "pitch": (extract_pitch, 7),
     "spectral_centroid": (extract_spectral_centroid, 7),
     "spectral_rolloff": (extract_spectral_rolloff, 7),
