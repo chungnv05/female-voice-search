@@ -1,18 +1,3 @@
-"""
-Trích rút đặc trưng cho toàn bộ file âm thanh trong dataset/female/train
-và lưu vào CSDL SQLite (bảng audio_files và features).
-
-Quy trình:
-    1. Với mỗi file .wav, trích rút 4 nhóm đặc trưng: MFCC (96), Pitch (7),
-       Spectral Centroid (7), Spectral Rolloff (7).
-    2. Lưu thông tin file vào bảng audio_files và vector gốc vào bảng features.
-    3. Chuẩn hóa Z-score riêng cho từng nhóm đặc trưng trên toàn bộ tập train,
-       cập nhật cột vector_norm và lưu tham số chuẩn hóa ra database/norm_params.npz.
-
-Cách chạy (từ thư mục gốc project):
-    python extract_feature/extract_all.py
-"""
-
 import os
 import sys
 from datetime import datetime

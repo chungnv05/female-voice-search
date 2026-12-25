@@ -41,9 +41,7 @@ def extract(file_path, sr=16000, n_mfcc=24,
         delta = librosa.feature.delta(mfcc, order=1)
         delta2 = librosa.feature.delta(mfcc, order=2)
 
-        # Thống kê theo thời gian -> Vector 4 * n_mfcc = 96 chiều
-        # Không dùng Mean của Delta và Delta-Delta: các đoạn tăng và giảm triệt tiêu
-        # nhau nên giá trị luôn gần 0, chỉ đóng góp nhiễu sau chuẩn hóa Z-score
+
         feature_vector = np.concatenate([
             np.mean(mfcc, axis=1),
             np.std(mfcc, axis=1),
